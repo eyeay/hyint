@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Helvetica Pro Font Configuration */
+@font-face {
+  font-family: 'Helvetica Pro';
+  src: local('Helvetica Pro'),
+       local('Helvetica Neue'),
+       local('Helvetica');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Helvetica Pro';
+  src: local('Helvetica Pro Bold'),
+       local('Helvetica Neue Bold'),
+       local('Helvetica-Bold');
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Helvetica Pro';
+  src: local('Helvetica Pro Light'),
+       local('Helvetica Neue Light'),
+       local('Helvetica-Light');
+  font-weight: 300;
+  font-style: normal;
+}
+
+/* Tailwind utility class for Helvetica Pro */
+.font-helvetica {
+  font-family: 'Helvetica Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+html, body {
+  background: #000 !important;
+  position: relative;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+main {
+  background: transparent !important;
+  position: relative;
+  z-index: 10;
+}
+
+.container, .space-y-8, .space-y-6, .space-y-4 {
+  background: transparent !important;
+}
+
+html::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: url("data:image/svg+xml;utf8,<svg width='40' height='40' xmlns='http://www.w3.org/2000/svg'><line x1='0' y1='0' x2='0' y2='40' stroke='%23aef9e6' stroke-width='1' stroke-opacity='0.2'/><line x1='0' y1='0' x2='40' y2='0' stroke='%23aef9e6' stroke-width='1' stroke-opacity='0.2'/></svg>");
+  background-size: 40px 40px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+body {
+  color: var(--foreground);
+  font-family: 'Helvetica Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+} 
