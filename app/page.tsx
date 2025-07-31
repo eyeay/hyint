@@ -1,0 +1,109 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import CryptoPrice from './components/BitcoinPrice';
+import TwitterNews from './components/TwitterNews';
+import FearGreedIndex from './components/FearGreedIndex';
+import BitcoinDominance from './components/BitcoinDominance';
+import MarketOverview from './components/MarketOverview';
+import TradingViewChart from './components/TradingViewChart';
+import HeaderToggle from './components/HeaderToggle';
+import { CryptoTicker } from './utils/api';
+import { getTheme } from './utils/theme';
+import HyperliquidDominance from './components/HyperliquidDominance';
+import HyperliquidOpenInterest from './components/HyperliquidOpenInterest';
+import MobileMessage from './components/MobileMessage';
+
+export default function Home() {
+  const [selectedCrypto, setSelectedCrypto] = useState<CryptoTicker>('hyperliquid');
+
+  useEffect(() => {
+    // Only run on client
+    const stored = localStorage.getItem('selectedCrypto') as CryptoTicker | null;
+    if (stored && stored !== selectedCrypto) {
+      setSelectedCrypto(stored);
+    }
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('selectedCrypto', selectedCrypto);
+  }, [selectedCrypto]);
+
+  const handleCryptoChange = (crypto: CryptoTicker) => {
+    setSelectedCrypto(crypto);
+  };
+
+  const isBitcoin = selectedCrypto === 'bitcoin';
+  const isHyperliquid = selectedCrypto === 'hyperliquid';
+  const theme = getTheme(selectedCrypto);
+
+  // Get the appropriate symbol for TradingView
+  const getChartSymbol = () => {
+    return isBitcoin ? 'BTCUSD' : 'HYPEUSD';
+  };
+
+  return (
+    <div className="space-y-8 p-4 sm:p-6 relative">
+      {/* Mobile Message */}
+      <MobileMessage theme={theme} />
+      
+      {/* Header Toggle - Top Right Corner */}
+      <HeaderToggle selectedCrypto={selectedCrypto} onCryptoChange={handleCryptoChange} />
+      
+      <header className="mb-8 text-center">
+        <h1 className="text-3xl font-bold">
+          <span style={{ color: theme.primary, textShadow: `0 0 4px ${theme.primaryGlow}, 0 0 8px ${theme.primaryGlow}` }}>Hy</span>
+          <span style={{ color: 'white', textShadow: 'none' }}>per</span>
+          <span style={{ color: theme.primary, textShadow: `0 0 4px ${theme.primaryGlow}, 0 0 8px ${theme.primaryGlow}` }}> Int</span>
+          <span style={{ color: 'white', textShadow: 'none' }}>el</span>
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400">
+          by TRIFECTA
+        </p>
+      </header>
+
+      <div className="space-y-6">
+        <div className="grid gap-6">
+          {/* Price Widget - Always visible */}
+          <div className="space-y-6">
+            <CryptoPrice onCryptoChange={handleCryptoChange} selectedCrypto={selectedCrypto} theme={theme} />
+            
+            {/* Chart Widget - TradingView for both Bitcoin and Hyperliquid */}
+            <TradingViewChart symbol={getChartSymbol()} height={600} theme={theme} />
+          </div>
+
+          {/* Bottom Grid - Conditional widgets */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="space-y-4">
+              {/* Bitcoin-specific widgets - only show when Bitcoin is selected */}
+              {isBitcoin && (
+                <>
+                  <div className="h-[300px] overflow-hidden">
+                    <FearGreedIndex theme={theme} />
+                  </div>
+                  <div className="space-y-4">
+                    <MarketOverview theme={theme} />
+                    <BitcoinDominance theme={theme} />
+                  </div>
+                </>
+              )}
+              
+              {/* Hyperliquid-specific widgets - only show when Hyperliquid is selected */}
+              {isHyperliquid && (
+                <div className="space-y-2">
+                  <div className="h-[300px] overflow-hidden">
+                    <HyperliquidOpenInterest theme={theme} />
+                  </div>
+                  <HyperliquidDominance theme={theme} />
+                </div>
+              )}
+            </div>
+            
+            {/* News Widget - Always visible */}
+            <TwitterNews theme={theme} />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

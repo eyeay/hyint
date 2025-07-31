@@ -1,0 +1,9 @@
+<svg width="32" height="32" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="cutCorners">
+      <polygon points="4,0 28,0 32,4 32,28 28,32 4,32 0,28 0,4" />
+    </clipPath>
+  </defs>
+  <rect width="32" height="32" fill="#AFF9E6" clip-path="url(#cutCorners)" />
+  <polygon points="4,0 28,0 32,4 32,28 28,32 4,32 0,28 0,4" fill="none" stroke="#AFF9E6" stroke-width="1" stroke-opacity="0.8" />
+</svg>
