@@ -11,8 +11,11 @@ import HeaderToggle from './components/HeaderToggle';
 import { CryptoTicker } from './utils/api';
 import { getTheme } from './utils/theme';
 import HyperliquidDominance from './components/HyperliquidDominance';
+<<<<<<< HEAD
 import HyperliquidOpenInterest from './components/HyperliquidOpenInterest';
 import MobileMessage from './components/MobileMessage';
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
 
 export default function Home() {
   const [selectedCrypto, setSelectedCrypto] = useState<CryptoTicker>('hyperliquid');
@@ -44,9 +47,12 @@ export default function Home() {
 
   return (
     <div className="space-y-8 p-4 sm:p-6 relative">
+<<<<<<< HEAD
       {/* Mobile Message */}
       <MobileMessage theme={theme} />
       
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
       {/* Header Toggle - Top Right Corner */}
       <HeaderToggle selectedCrypto={selectedCrypto} onCryptoChange={handleCryptoChange} />
       
@@ -90,11 +96,32 @@ export default function Home() {
               
               {/* Hyperliquid-specific widgets - only show when Hyperliquid is selected */}
               {isHyperliquid && (
+<<<<<<< HEAD
                 <div className="space-y-2">
                   <div className="h-[300px] overflow-hidden">
                     <HyperliquidOpenInterest theme={theme} />
                   </div>
                   <HyperliquidDominance theme={theme} />
+=======
+                <div className="space-y-4">
+                  <div className="h-[300px] overflow-hidden">
+                    <div className="bg-gray-800 rounded-lg p-6 h-full flex items-center justify-center">
+                      <div className="text-center">
+                        <h3 className="text-xl font-semibold" style={{ color: theme.primary }}>Hyperliquid Analytics</h3>
+                        <p className="text-gray-400">Coming soon...</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <div className="bg-gray-800 rounded-lg p-6">
+                      <div className="text-center">
+                        <h3 className="text-xl font-semibold" style={{ color: theme.primary }}>Hyperliquid Metrics</h3>
+                        <p className="text-gray-400">Coming soon...</p>
+                      </div>
+                    </div>
+                    <HyperliquidDominance theme={theme} />
+                  </div>
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
                 </div>
               )}
             </div>

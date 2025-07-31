@@ -35,6 +35,7 @@ async function fetchWithTimeout(resource: RequestInfo, options: RequestInit = {}
   }
 }
 
+<<<<<<< HEAD
 // Helper to fetch current Bitcoin price from Hyperliquid
 async function fetchHyperliquidBTCPrice(): Promise<number | null> {
   try {
@@ -70,6 +71,8 @@ async function fetchHyperliquidBTCPrice(): Promise<number | null> {
   }
 }
 
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
 export interface OHLCData {
   timestamp: number;
   open: number;
@@ -81,12 +84,20 @@ export interface OHLCData {
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
+<<<<<<< HEAD
   const timeframe = (searchParams.get('timeframe') as Timeframe) || '7d';
+=======
+  const timeframe = searchParams.get('timeframe') as Timeframe || '7d';
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
   const days = timeframeToDays[timeframe];
   const interval = getInterval(timeframe);
 
   try {
+<<<<<<< HEAD
     // First, get the OHLC data from CoinGecko (more reliable for historical data)
+=======
+    // First, get the OHLC data
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
     const ohlcResponse = await fetchWithTimeout(
       `https://api.coingecko.com/api/v3/coins/bitcoin/ohlc?vs_currency=usd&days=${days}`,
       {
@@ -116,6 +127,7 @@ export async function GET(request: Request) {
       closePrices.push(close);
     });
     
+<<<<<<< HEAD
     // Try to get current price from Hyperliquid and update the latest data point
     const hyperliquidPrice = await fetchHyperliquidBTCPrice();
     if (hyperliquidPrice && formattedData.length > 0) {
@@ -135,6 +147,8 @@ export async function GET(request: Request) {
       }
     }
     
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
     // Calculate indicators
     const calculateIndicators = (prices: number[]) => {
       const rsi = calculateRSI(prices, 14);
@@ -247,6 +261,7 @@ export async function GET(request: Request) {
               volume: 0, // Volume not available
             }));
             
+<<<<<<< HEAD
             // Update the latest data point with Hyperliquid price if available
             if (hyperliquidPrice && enhancedOHLCData.length > 0) {
               const latestData = enhancedOHLCData[enhancedOHLCData.length - 1];
@@ -259,6 +274,8 @@ export async function GET(request: Request) {
               }
             }
             
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
             const enhancedClosePrices = enhancedOHLCData.map(d => d.close);
             const enhancedIndicators = calculateIndicators(enhancedClosePrices);
             const responseData = prepareResponse(enhancedOHLCData, enhancedIndicators);
@@ -284,6 +301,10 @@ export async function GET(request: Request) {
       }
     }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
     return NextResponse.json(formattedData);
   } catch (error) {
     console.error('Error fetching Bitcoin chart data:', error);

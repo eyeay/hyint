@@ -3,10 +3,17 @@ import { analyzeSentiment, getSentimentEmoji } from '@/app/utils/sentiment';
 
 // Configuration for different environments
 const SCRAPER_API_URL = process.env.SCRAPER_API_URL || 'http://localhost:8000';
+<<<<<<< HEAD
 const API_KEY = process.env.TWITTER_SCRAPER_API_KEY || 'your-secret-api-key';
 
 // Helper for fetch with timeout
 async function fetchWithTimeout(resource: RequestInfo, options: RequestInit = {}, timeout = 10000): Promise<Response> {
+=======
+const API_KEY = process.env.TWITTER_SCRAPER_API_KEY || 'trifecta-secret-key';
+
+// Helper for fetch with timeout
+async function fetchWithTimeout(resource: RequestInfo, options: RequestInit = {}, timeout = 3000): Promise<Response> {
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), timeout);
   try {
@@ -24,12 +31,19 @@ export async function GET(request: NextRequest) {
     console.log('🔍 Fetching tweets from scraper API...');
     
     // Try to fetch from the Python scraper API
+<<<<<<< HEAD
     const response = await fetch(`${SCRAPER_API_URL}/tweets?limit=3`, {
+=======
+    const response = await fetchWithTimeout(`${SCRAPER_API_URL}/tweets?limit=3`, {
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
       headers: {
         'api_key': API_KEY,
         'Content-Type': 'application/json',
       },
+<<<<<<< HEAD
       cache: 'no-store' // Disable caching
+=======
+>>>>>>> 95dadc9a2251da70c8bcd0d7a5005747946535e3
     });
 
     if (response.ok) {
